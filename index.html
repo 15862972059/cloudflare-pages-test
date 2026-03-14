@@ -3,53 +3,475 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cloudflare Pages 测试</title>
+    <title>Cloudflare Pages - 现代化部署平台</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            max-width: 800px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #FF6A00 0%, #FF8E53 100%);
+            padding: 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(255, 106, 0, 0.3);
+        }
+
+        .nav {
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 40px 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            height: 64px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
             color: white;
         }
-        .container {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
+
+        .nav-cta {
+            background: white;
+            color: #FF6A00;
+            padding: 10px 24px;
             border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #FF6A00 0%, #FF8E53 50%, #FFA726 100%);
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #FF6A00;
+            padding: 16px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 16px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            border: 2px solid rgba(255,255,255,0.5);
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+        }
+
+        .section-title p {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 16px;
             padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #FF6A00 0%, #FF8E53 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 28px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 80px 20px;
+        }
+
+        .stats-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
             text-align: center;
         }
-        h1 { font-size: 2.5em; margin-bottom: 20px; }
-        p { font-size: 1.2em; line-height: 1.6; }
-        .badge {
-            display: inline-block;
-            background: #f39c12;
-            padding: 8px 16px;
-            border-radius: 20px;
-            margin-top: 20px;
-            font-weight: bold;
+
+        .stat-item h3 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #FF6A00;
+            margin-bottom: 8px;
         }
-        .timestamp {
+
+        .stat-item p {
+            color: rgba(255,255,255,0.7);
+            font-size: 16px;
+        }
+
+        /* Deploy Status */
+        .deploy-status {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .status-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: #4caf50;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .deploy-info {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 30px;
             margin-top: 30px;
-            font-size: 0.9em;
-            opacity: 0.8;
+        }
+
+        .deploy-info p {
+            color: #666;
+            margin: 8px 0;
+        }
+
+        .deploy-info strong {
+            color: #1a1a1a;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: rgba(255,255,255,0.6);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title h2 {
+                font-size: 28px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🎉 Hello, Cloudflare Pages!</h1>
-        <p>这个网站成功部署在 Cloudflare Pages 上了！</p>
-        <p>这是一个自动创建的测试页面，用于验证部署流程。</p>
-        <div class="badge">✅ 部署成功</div>
-        <div class="timestamp">
-            部署时间：<span id="time">加载中...</span>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="white">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                Cloudflare Pages
+            </div>
+            <ul class="nav-links">
+                <li><a href="#features">功能特性</a></li>
+                <li><a href="#stats">数据统计</a></li>
+                <li><a href="#status">部署状态</a></li>
+            </ul>
+            <a href="#" class="nav-cta">立即开始</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>极速部署，全球加速</h1>
+            <p>使用 Cloudflare Pages 构建和部署您的静态网站，享受全球 CDN 加速和边缘计算能力</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary">开始使用</a>
+                <a href="#" class="btn-secondary">查看文档</a>
+            </div>
         </div>
-    </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-title">
+            <h2>强大的功能特性</h2>
+            <p>为开发者打造的现代化静态网站托管平台</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>极速部署</h3>
+                <p>每次代码提交自动触发部署，秒级完成构建和发布，让您的更新即时生效</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>全球 CDN</h3>
+                <p>依托 Cloudflare 全球 300+ 数据中心，为您的网站提供极致的访问速度</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>免费 SSL</h3>
+                <p>自动配置 HTTPS 证书，确保您的网站安全可信，无需额外配置</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>边缘计算</h3>
+                <p>支持 Cloudflare Workers，在边缘节点运行动态逻辑，实现真正的 JAMstack</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>实时分析</h3>
+                <p>内置网站分析功能，了解访客来源、页面性能，优化用户体验</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3>版本控制</h3>
+                <p>每次部署都有独立 URL，轻松回滚到任意版本，开发测试更安心</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats" id="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>300+</h3>
+                <p>全球数据中心</p>
+            </div>
+            <div class="stat-item">
+                <h3>50ms</h3>
+                <p>平均响应时间</p>
+            </div>
+            <div class="stat-item">
+                <h3>99.9%</h3>
+                <p>服务可用性</p>
+            </div>
+            <div class="stat-item">
+                <h3>0¥</h3>
+                <p>起步价格</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deploy Status -->
+    <section class="deploy-status" id="status">
+        <div class="status-container">
+            <div class="section-title">
+                <h2>部署状态</h2>
+                <p>实时监控您的网站部署情况</p>
+            </div>
+            <div class="status-badge">运行正常</div>
+            <div class="deploy-info">
+                <p><strong>部署时间：</strong><span id="deploy-time">加载中...</span></p>
+                <p><strong>构建版本：</strong><span id="build-version">v1.0.0</span></p>
+                <p><strong>节点位置：</strong>全球 CDN 边缘节点</p>
+                <p><strong>SSL 状态：</strong>已启用 (自动续期)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Cloudflare Pages Test. 使用 Cloudflare Pages 构建部署。</p>
+    </footer>
+
     <script>
-        document.getElementById('time').textContent = new Date().toLocaleString('zh-CN');
+        document.getElementById('deploy-time').textContent = new Date().toLocaleString('zh-CN');
     </script>
 </body>
 </html>
